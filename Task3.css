@@ -1,0 +1,223 @@
+/* ============================================
+   Tic Tac Glow — colorful, no dark colors
+   Palette: cream base + coral / teal / yellow / grape
+   ============================================ */
+
+:root {
+  --cream:   #fffbf2;
+  --cream-2: #fff2df;
+  --coral:   #ff6b6b;
+  --teal:    #22c3b6;
+  --yellow:  #ffd93d;
+  --grape:   #9b5de5;
+  --ink:     #2b2140;
+  --ink-soft:#6b6180;
+
+  --font-display: 'Baloo 2', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--cream), var(--cream-2) 60%, #ffe9f0);
+  color: var(--ink);
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--grape);
+  margin-bottom: 0.3rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 8vw, 3rem);
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+.title span { color: var(--coral); }
+
+/* ---------- Mode toggle ---------- */
+
+.mode-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.mode-btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 2px solid var(--grape);
+  background: var(--cream);
+  color: var(--grape);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.mode-btn.active {
+  background: var(--grape);
+  color: var(--cream);
+}
+
+.mode-btn:hover { transform: translateY(-2px); }
+
+/* ---------- Scoreboard ---------- */
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+}
+
+.score-card {
+  border-radius: 18px;
+  padding: 0.8rem 0.5rem;
+  background: var(--cream);
+  border: 2px solid rgba(43, 33, 64, 0.08);
+}
+
+.score-x { border-color: var(--coral); }
+.score-o { border-color: var(--teal); }
+.score-draw { border-color: var(--yellow); }
+
+.score-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 0.2rem;
+}
+
+.score-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---------- Turn indicator ---------- */
+
+.turn-indicator {
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 1.2rem;
+  min-height: 1.4em;
+}
+
+/* ---------- Board ---------- */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  background: var(--cream);
+  padding: 0.7rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(155, 93, 229, 0.15);
+  margin-bottom: 1.8rem;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  border: none;
+  border-radius: 18px;
+  background: var(--cream-2);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.12s ease;
+  color: var(--ink);
+}
+
+.cell:hover:not(:disabled) {
+  background: #ffe1ea;
+  transform: translateY(-2px);
+}
+
+.cell:disabled { cursor: default; }
+
+.cell.mark-x { color: var(--coral); }
+.cell.mark-o { color: var(--teal); }
+
+.cell.win {
+  background: var(--yellow);
+  animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Actions ---------- */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--coral);
+  color: var(--cream);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #d84a4a;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #d84a4a;
+}
+
+.btn-ghost {
+  background: var(--teal);
+  box-shadow: 0 6px 0 #1a9d92;
+}
+
+.btn-ghost:active {
+  box-shadow: 0 2px 0 #1a9d92;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 420px) {
+  .scoreboard { gap: 0.5rem; }
+  .score-value { font-size: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
